@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{# ---------------------------------------------------------------------------
+   All accounts — staff administration.
+
+   Extends the application base template; it needs the content block.
+   If your base also has a head block, move the stylesheet <link> there and
+   drop it from the content block.
+--------------------------------------------------------------------------- #}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<section class="admin" data-admin-view="accounts" data-currency="EGP" aria-labelledby="admin-accounts-title">
+
+  <header class="admin-head">
+    <div class="admin-head-text">
+      <p class="admin-eyebrow">Operations</p>
+      <h1 class="admin-title" id="admin-accounts-title">All accounts</h1>
+      <p class="admin-lede">Every account on the book, with a freeze switch for the ones that need stopping.</p>
+    </div>
+  </header>
+
+  <div class="admin-panel">
+
+    <div class="admin-toolbar">
+      <div class="admin-field admin-search">
+        <svg class="admin-search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none"
+             stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.8 12.8 4 4"/>
+        </svg>
+        <input type="search" class="admin-input" data-role="search" id="account-search"
+               placeholder="Search account number, type or status" autocomplete="off" spellcheck="false"
+               aria-label="Search accounts" aria-controls="account-table">
+        <button type="button" class="admin-search-clear" data-role="search-clear" hidden aria-label="Clear search">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9"
+               stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-filters" data-role="filters" role="group" aria-label="Filter accounts by status">
+      <button type="button" class="admin-chip" data-filter="all" aria-pressed="true">All<span class="admin-chip-count" data-role="filter-count">0</span></button>
+      <button type="button" class="admin-chip" data-filter="active" aria-pressed="false">Active<span class="admin-chip-count" data-role="filter-count">0</span></button>
+      <button type="button" class="admin-chip" data-filter="frozen" aria-pressed="false">Frozen<span class="admin-chip-count" data-role="filter-count">0</span></button>
+      <button type="button" class="admin-chip" data-filter="closed" aria-pressed="false">Closed<span class="admin-chip-count" data-role="filter-count">0</span></button>
+    </div>
+
+    <p class="admin-status" data-role="status" role="status" aria-live="polite"></p>
+
+    <div class="admin-table-wrap" data-role="table-wrap" aria-busy="false">
+      <table class="admin-table" id="account-table">
+        <caption class="admin-sr-only">All accounts. Every column can be sorted; use the buttons in the header.</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">
+              <button type="button" class="admin-sort" data-sort="number">Account<span class="admin-sort-icon" aria-hidden="true"><svg viewBox="0 0 10 14" width="9" height="13"><path class="up" d="M5 1.6 8.4 6H1.6z"/><path class="down" d="M5 12.4 1.6 8h6.8z"/></svg></span></button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="admin-sort" data-sort="type">Type<span class="admin-sort-icon" aria-hidden="true"><svg viewBox="0 0 10 14" width="9" height="13"><path class="up" d="M5 1.6 8.4 6H1.6z"/><path class="down" d="M5 12.4 1.6 8h6.8z"/></svg></span></button>
+            </th>
+            <th scope="col" class="admin-num" aria-sort="none">
+              <button type="button" class="admin-sort" data-sort="balance">Balance<span class="admin-sort-icon" aria-hidden="true"><svg viewBox="0 0 10 14" width="9" height="13"><path class="up" d="M5 1.6 8.4 6H1.6z"/><path class="down" d="M5 12.4 1.6 8h6.8z"/></svg></span></button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="admin-sort" data-sort="status">Status<span class="admin-sort-icon" aria-hidden="true"><svg viewBox="0 0 10 14" width="9" height="13"><path class="up" d="M5 1.6 8.4 6H1.6z"/><path class="down" d="M5 12.4 1.6 8h6.8z"/></svg></span></button>
+            </th>
+            <th scope="col" class="admin-cell-action"><span class="admin-sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody data-role="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="admin-state" data-role="empty" hidden>
+      <span class="admin-state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M2.5 10.5h19"/></svg>
+      </span>
+      <h2 class="admin-state-title" data-role="empty-title">No accounts match</h2>
+      <p class="admin-state-text" data-role="empty-text">Try a different account number or type, or reset the filters.</p>
+      <button type="button" class="admin-btn admin-btn-quiet" data-role="empty-action" hidden>Reset filters</button>
+    </div>
+
+    <div class="admin-state admin-state-error" data-role="error" hidden>
+      <span class="admin-state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/>
+          <path d="M10.3 3.9 2.4 17.4a1.9 1.9 0 0 0 1.6 2.9h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/></svg>
+      </span>
+      <h2 class="admin-state-title" data-role="error-title">Could not load accounts</h2>
+      <p class="admin-state-text" data-role="error-message">The request failed.</p>
+      <button type="button" class="admin-btn admin-btn-quiet" data-role="retry">Try again</button>
+    </div>
+
+    <template data-role="skeleton-row">
+      <tr class="admin-skeleton-row" aria-hidden="true">
+        <td>
+          <span class="admin-skeleton-lines">
+            <span class="admin-skel admin-skel-line w-55"></span>
+            <span class="admin-skel admin-skel-line w-30"></span>
+          </span>
+        </td>
+        <td><span class="admin-skel admin-skel-line w-45"></span></td>
+        <td><span class="admin-skel admin-skel-line w-60 admin-skel-end"></span></td>
+        <td><span class="admin-skel admin-skel-pill"></span></td>
+        <td><span class="admin-skel admin-skel-line w-50 admin-skel-end"></span></td>
+      </tr>
+    </template>
+
+  </div>
+</section>
+
+<script type="module" src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

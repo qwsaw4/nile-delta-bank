@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block page %}dashboard{% endblock %}
+{% block title %}Dashboard - Nile Delta Bank{% endblock %}
+{% block crumbs %}{{ today }}{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Good to see you, {{ user.full_name.split(' ')[0] }}</h1>
+    <div class="sub">Here is where your money stands today, {{ today }}.</div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('statements') }}">{{ icon('file') }} Statement</a>
+    <a class="btn btn-primary" href="{{ url_for('transfer') }}">{{ icon('send') }} New transfer</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="stat accent">
+    <div class="stat-label">Total balance</div>
+    <div class="stat-value">EGP {{ total|money }}</div>
+    <div class="stat-meta">Across {{ accounts|length }} accounts</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Money in · 30 days</div>
+    <div class="stat-value pos">+{{ money_in|money }}</div>
+    <div class="stat-meta">{{ credits_30 }} credits</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Money out · 30 days</div>
+    <div class="stat-value neg">-{{ money_out|money }}</div>
+    <div class="stat-meta">{{ debits_30 }} payments</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Savings</div>
+    <div class="stat-value">EGP {{ savings|money }}</div>
+    <div class="stat-meta">{{ savings_count }} savings {{ 'account' if savings_count == 1 else 'accounts' }}</div>
+  </div>
+</div>
+
+<div class="grid grid-main mt-2">
+  <div class="card chart-card">
+    <div class="card-head">
+      <div>
+        <h2>Balance over time</h2>
+        <div class="small muted">Combined balance of every account, six months</div>
+      </div>
+      <span class="badge badge-info">{{ accounts|length }} accounts</span>
+    </div>
+    <div class="card-body">
+      <div class="chart-box" data-chart="balance">
+        <canvas id="chart-balance" role="img" aria-label="Line chart of your combined balance over the last six months"></canvas>
+        <div class="chart-tip" id="tip-balance"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <div class="card-head">
+      <div>
+        <h2>Spending by category</h2>
+        <div class="small muted">Last 90 days</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box chart-box-donut" data-chart="category">
+        <canvas id="chart-category" role="img" aria-label="Doughnut chart of spending by category"></canvas>
+        <div class="chart-tip" id="tip-category"></div>
+      </div>
+      <div class="spend-list mt-2" id="spend-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-main mt-2">
+  <div class="card chart-card">
+    <div class="card-head">
+      <div>
+        <h2>Income against spending</h2>
+        <div class="small muted">Monthly totals, six months</div>
+      </div>
+      <div class="chart-legend">
+        <span><i class="legend-income"></i>Income</span>
+        <span><i class="legend-spend"></i>Spending</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box chart-box-flow" data-chart="flow">
+        <canvas id="chart-flow" role="img" aria-label="Bar chart comparing income and spending by month"></canvas>
+        <div class="chart-tip" id="tip-flow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Your accounts</h2>
+      <a class="small" href="{{ url_for('accounts') }}">Manage</a>
+    </div>
+    <div class="card-body stack">
+      {% for a in accounts %}
+      <a class="account-line" href="{{ url_for('account', account_id=a.id) }}">
+        <div>
+          <div class="strong">{{ a.label }}</div>
+          <div class="tiny muted mono">{{ a.account_number }} · {{ a.kind|capitalize }}</div>
+        </div>
+        <div class="right">
+          <div class="strong">{{ a.balance|money }}</div>
+          <div class="tiny muted">{{ a.currency }}</div>
+        </div>
+      </a>
+      {% endfor %}
+      <a class="btn btn-outline btn-sm mt-1" href="{{ url_for('transfer') }}">{{ icon('send') }} Send money</a>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-2">
+  <div class="card-head">
+    <div>
+      <h2>Recent activity</h2>
+      <div class="small muted">Your last {{ txs|length }} transactions</div>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('statements') }}">View statement {{ icon('arrow-right') }}</a>
+  </div>
+  <div class="card-body tight">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Date</th><th>Description</th><th class="col-account">Account</th><th>Category</th><th>Channel</th>
+            <th class="num">Amount</th><th class="num">Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set show_account = true %}
+          {% include "_tx_rows.html" %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

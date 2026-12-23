@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block page %}staff_search{% endblock %}
+{% block title %}Customer search - Nile Delta Bank{% endblock %}
+{% block crumbs %}Staff{% endblock %}
+{% block heading %}Customer search{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Customer search</h1>
+    <div class="sub">Search every customer by name, email address or national ID.</div>
+  </div>
+  <form class="row" method="get" action="{{ url_for('staff_search') }}" role="search">
+    <input class="input" type="search" name="q" value="{{ term }}" placeholder="Search customers" aria-label="Search customers">
+    <button class="btn btn-primary" type="submit">{{ icon('search') }} Search</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <h2>{% if term %}Results for "{{ term }}"{% else %}All customers{% endif %}</h2>
+    <span class="badge">{{ rows|length }} rows</span>
+  </div>
+  <div class="card-body tight">
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Customer</th><th>Email</th><th>National ID</th><th>City</th><th>Account</th><th class="num">Balance</th><th></th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td><div class="who"><div class="avatar">{{ initials(r.full_name) }}</div><span class="strong">{{ r.full_name }}</span></div></td>
+            <td class="tiny">{{ r.email }}</td>
+            <td class="tiny mono">{{ r.national_id }}</td>
+            <td class="tiny">{{ r.city }}</td>
+            <td class="tiny mono">{{ r.account_number }}</td>
+            <td class="num">{{ r.balance|money }}</td>
+            <td><a class="btn btn-sm btn-ghost" href="{{ url_for('staff_customer', user_id=r.id) }}">Open</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if not rows %}<div class="empty"><div class="empty-title">No customers matched</div><div>Try a different name, email or national ID.</div></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

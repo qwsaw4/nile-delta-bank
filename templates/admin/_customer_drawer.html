@@ -1,0 +1,98 @@
+{# ---------------------------------------------------------------------------
+   Customer detail drawer.
+   Included by templates/admin/customers.html; not a page of its own.
+   Every [data-role] node below is filled by static/js/admin.js.
+--------------------------------------------------------------------------- #}
+<div class="admin-drawer-root" data-role="drawer" hidden>
+  <div class="admin-drawer-backdrop" data-role="drawer-backdrop"></div>
+
+  <aside class="admin-drawer" data-role="drawer-panel" role="dialog" aria-modal="true"
+         aria-labelledby="admin-drawer-name" tabindex="-1">
+
+    <header class="admin-drawer-head">
+      <span class="admin-avatar admin-avatar-lg" data-role="drawer-avatar" aria-hidden="true">—</span>
+      <div class="admin-drawer-identity">
+        <h2 class="admin-drawer-name" id="admin-drawer-name" data-role="drawer-name">Customer</h2>
+        <div class="admin-drawer-meta" data-role="drawer-meta"></div>
+      </div>
+      <button type="button" class="admin-icon-btn" data-role="drawer-close" aria-label="Close customer details">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </button>
+    </header>
+
+    <div class="admin-drawer-body">
+
+      <div class="admin-drawer-error" data-role="detail-error" role="alert" hidden>
+        <p class="admin-drawer-error-text" data-role="detail-error-text"></p>
+        <button type="button" class="admin-btn admin-btn-quiet" data-role="detail-retry">Try again</button>
+      </div>
+
+      <section class="admin-drawer-section" aria-labelledby="admin-drawer-profile-title">
+        <h3 class="admin-section-title" id="admin-drawer-profile-title">Profile</h3>
+        <dl class="admin-deflist">
+          <div class="admin-defrow">
+            <dt>Email</dt>
+            <dd data-role="profile-email">—</dd>
+          </div>
+          <div class="admin-defrow">
+            <dt>National ID</dt>
+            <dd class="admin-mono" data-role="profile-national-id">—</dd>
+          </div>
+          <div class="admin-defrow">
+            <dt>City</dt>
+            <dd data-role="profile-city">—</dd>
+          </div>
+          <div class="admin-defrow">
+            <dt>Customer ID</dt>
+            <dd class="admin-mono" data-role="profile-id">—</dd>
+          </div>
+          <div class="admin-defrow">
+            <dt>Status</dt>
+            <dd data-role="profile-status">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="admin-drawer-section" aria-label="Balances">
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <span class="admin-stat-label">Total balance</span>
+            <span class="admin-stat-value" data-role="stat-balance">—</span>
+          </div>
+          <div class="admin-stat">
+            <span class="admin-stat-label">Accounts</span>
+            <span class="admin-stat-value" data-role="stat-accounts">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-drawer-section" aria-labelledby="admin-drawer-accounts-title">
+        <div class="admin-section-head">
+          <h3 class="admin-section-title" id="admin-drawer-accounts-title">Accounts</h3>
+        </div>
+        <ul class="admin-mini-list" data-role="accounts-list"></ul>
+      </section>
+
+      <section class="admin-drawer-section" aria-labelledby="admin-drawer-cards-title">
+        <div class="admin-section-head">
+          <h3 class="admin-section-title" id="admin-drawer-cards-title">Cards</h3>
+        </div>
+        <ul class="admin-mini-list" data-role="cards-list"></ul>
+      </section>
+
+      <section class="admin-drawer-section" aria-labelledby="admin-drawer-movements-title">
+        <div class="admin-section-head">
+          <h3 class="admin-section-title" id="admin-drawer-movements-title">Recent movements</h3>
+          <span class="admin-section-hint">Newest first</span>
+        </div>
+        <ul class="admin-mini-list" data-role="movements-list"></ul>
+      </section>
+
+    </div>
+
+    <footer class="admin-drawer-foot">
+      <span>Press <kbd class="admin-kbd">Esc</kbd> to close</span>
+    </footer>
+  </aside>
+</div>

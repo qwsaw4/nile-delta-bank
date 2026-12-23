@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block page %}customer{% endblock %}
+{% block title %}{{ customer.full_name }} - Nile Delta Bank{% endblock %}
+{% block crumbs %}<a href="{{ url_for('staff_search') }}">Customers</a> / {{ customer.full_name }}{% endblock %}
+{% block heading %}Customer detail{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row">
+    <div class="avatar lg">{{ initials(customer.full_name) }}</div>
+    <div>
+      <h1>{{ customer.full_name }}</h1>
+      <div class="sub">{{ customer.email }} · {{ customer.city }} · customer since {{ customer.created_at }}</div>
+    </div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('staff_search') }}">Back to search</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="stack">
+    <div class="card"><div class="card-body">
+      <div class="stat-label">Total balance</div>
+      <div class="stat-value">EGP {{ total|money }}</div>
+      <div class="stat-meta">{{ accounts|length }} accounts · {{ tx_count }} transactions</div>
+    </div></div>
+    <div class="card">
+      <div class="card-head"><h3>Customer information</h3></div>
+      <div class="card-body">
+        <dl class="kv">
+          <dt>National ID</dt><dd class="mono">{{ customer.national_id }}</dd>
+          <dt>Phone</dt><dd>{{ customer.phone }}</dd>
+          <dt>Address</dt><dd>{{ customer.address }}</dd>
+          <dt>City</dt><dd>{{ customer.city }}</dd>
+          <dt>Branch</dt><dd>{{ customer.branch }}</dd>
+          <dt>Employer</dt><dd>{{ customer.employer }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Accounts</h3></div>
+      <div class="card-body stack">
+        {% for a in accounts %}
+        <div class="row-between">
+          <div>
+            <div class="strong">{{ a.label }}</div>
+            <div class="tiny mono muted">{{ a.account_number }}</div>
+          </div>
+          <div class="right">
+            <div class="strong">{{ a.balance|money }}</div>
+            <span class="badge {{ 'badge-ok' if a.status == 'active' else 'badge-danger' }}">{{ a.status }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Recent transactions</h2><span class="small muted">Latest {{ txs|length }}</span></div>
+    <div class="card-body tight">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Date</th><th>Description</th><th>Account</th><th>Category</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            {% for t in txs %}
+            <tr>
+              <td class="nowrap">{{ t.ts[:10] }}</td>
+              <td><div class="strong">{{ t.counterparty }}</div>{% if t.note %}<div class="tiny muted">{{ raw(t.note) }}</div>{% endif %}</td>
+              <td class="tiny mono muted">{{ t.account_number }}</td>
+              <td><span class="badge">{{ t.category }}</span></td>
+              <td class="num {{ 'pos' if t.direction == 'credit' else 'neg' }}">{{ '+' if t.direction == 'credit' else '-' }}{{ t.amount|money }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

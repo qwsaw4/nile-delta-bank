@@ -1,0 +1,19 @@
+{% for t in txs %}
+<tr>
+  <td class="nowrap">
+    <div>{{ t.ts[:10] }}</div>
+    <div class="tiny muted">{{ t.ts[11:16] }}</div>
+  </td>
+  <td>
+    <div class="strong">{{ t.counterparty }}</div>
+    {% if t.note %}<div class="tiny muted">{{ raw(t.note) }}</div>{% endif %}
+  </td>
+  {% if show_account %}<td class="mono tiny muted nowrap">{{ t.account_number }}</td>{% endif %}
+  <td><span class="badge">{{ t.category }}</span></td>
+  <td class="tiny muted nowrap">{{ t.channel }}</td>
+  <td class="num {{ 'pos' if t.direction == 'credit' else 'neg' }} nowrap">
+    {{ '+' if t.direction == 'credit' else '-' }}{{ t.amount|money }}
+  </td>
+  <td class="num muted nowrap">{{ t.balance_after|money }}</td>
+</tr>
+{% endfor %}

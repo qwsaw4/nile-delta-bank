@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page %}notifications{% endblock %}
+{% block title %}Notifications - Nile Delta Bank{% endblock %}
+{% block crumbs %}Account{% endblock %}
+{% block heading %}Notifications{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Notifications</h1>
+    <div class="sub" id="notif-sub">Everything that happened on your accounts.</div>
+  </div>
+  <div class="row">
+    <div class="row" id="notif-filters">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="unread" aria-pressed="false">Unread</button>
+    </div>
+    <button class="btn btn-outline btn-sm" type="button" id="mark-all">Mark all as read</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body tight">
+    <div id="notif-list"></div>
+    <div id="notif-state"></div>
+  </div>
+</div>
+{% endblock %}
