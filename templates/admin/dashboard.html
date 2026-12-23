@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block page %}admin{% endblock %}
+{% block title %}Administration - Nile Delta Bank{% endblock %}
+{% block crumbs %}Staff{% endblock %}
+{% block heading %}Administration{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<div class="page-head">
+  <div>
+    <h1>Administration</h1>
+    <div class="sub">Staff accounts, the customer book and every account on the book.</div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('admin_customers') }}">{{ icon('users') }} Customers</a>
+    <a class="btn btn-outline" href="{{ url_for('admin_accounts') }}">{{ icon('wallet') }} All accounts</a>
+    <a class="btn btn-outline" href="{{ url_for('staff_home') }}">{{ icon('grid') }} Console</a>
+    <a class="btn btn-outline" href="{{ url_for('staff_audit') }}">{{ icon('list') }} Audit log</a>
+  </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="alert {{ 'error' if category == 'error' else 'ok' }} mb-2">{{ message }}</div>
+  {% endfor %}
+{% endwith %}
+
+<div class="grid grid-main">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Staff accounts</h2>
+        <div class="small muted">{{ staff|length }} {{ 'account' if staff|length == 1 else 'accounts' }} that can sign in to this area</div>
+      </div>
+    </div>
+    <div class="card-body tight">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Branch</th><th>Created</th><th></th></tr></thead>
+          <tbody>
+            {% for person in staff %}
+            <tr>
+              <td><div class="who"><div class="avatar">{{ initials(person.full_name) }}</div><span class="strong">{{ person.full_name }}</span></div></td>
+              <td class="tiny">{{ person.email }}</td>
+              <td><span class="badge badge-info">{{ person.role }}</span></td>
+              <td class="tiny muted">{{ person.branch or '-' }}</td>
+              <td class="tiny muted nowrap">{{ (person.created_at or '')[:10] }}</td>
+              <td class="right">
+                <form method="post" action="{{ url_for('admin_staff_delete', user_id=person.id) }}">
+                  {{ csrf_field() }}
+                  <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>New staff account</h2></div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('admin_staff_create') }}" id="staff-form" novalidate>
+        {{ csrf_field() }}
+        <div class="field">
+          <label class="label" for="full_name">Full name</label>
+          <input class="input" id="full_name" name="full_name" required placeholder="Name as it will appear">
+          <div class="field-error" data-error-for="full_name"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="email">Work email</label>
+          <input class="input" type="email" id="email" name="email" required placeholder="name@niledelta.bank">
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="password">Temporary password</label>
+          <input class="input" type="password" id="password" name="password" required placeholder="At least 8 characters">
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="role">Role</label>
+            <select class="select" id="role" name="role">
+              <option value="staff" selected>staff</option>
+              <option value="customer">customer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="city">Branch city</label>
+            <input class="input" id="city" name="city" value="Tanta">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+      <p class="tiny muted mt-2">The new account can sign in at the normal sign-in page and lands on this dashboard.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

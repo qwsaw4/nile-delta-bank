@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block page %}register{% endblock %}
+{% block title %}Open an account - Nile Delta Bank{% endblock %}
+{% block layout %}
+<div class="auth">
+  <aside class="auth-aside">
+    <a class="brand" href="/">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nile Delta Bank</div>
+        <div class="brand-sub">Online banking</div>
+      </div>
+    </a>
+    <div>
+      <div class="quote">Open a current account in <span>under three minutes</span>.</div>
+      <div class="stack mt-4 mw-420">
+        <div class="row small muted">{{ icon('check') }} A current account with its own IBAN</div>
+        <div class="row small muted">{{ icon('check') }} A debit card on approval</div>
+        <div class="row small muted">{{ icon('check') }} Statements and transfers from day one</div>
+      </div>
+    </div>
+    <div class="small muted">© 2026 Nile Delta Bank. Tanta · Cairo · Alexandria.</div>
+  </aside>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <h1>Open an account</h1>
+      <p class="muted">Tell us who you are. We open your current account straight away.</p>
+
+      {% if errors %}
+        <div class="alert error mb-2">
+          {% for message in errors %}<div>{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'error' if category == 'error' else 'ok' }} mb-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('register') }}" id="register-form" novalidate>
+        {{ csrf_field() }}
+        <div class="field">
+          <label class="label" for="full_name">Full name</label>
+          <input class="input" id="full_name" name="full_name" autocomplete="name" required placeholder="As printed on your national ID">
+          <div class="field-error" data-error-for="full_name"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="email">Email address</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="national_id">National ID</label>
+            <input class="input" id="national_id" name="national_id" inputmode="numeric" placeholder="14 digits">
+            <div class="field-error" data-error-for="national_id"></div>
+          </div>
+          <div class="field">
+            <label class="label" for="phone">Mobile number</label>
+            <input class="input" id="phone" name="phone" inputmode="tel" placeholder="+2010 0000 0000">
+            <div class="field-error" data-error-for="phone"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="city">City</label>
+          <select class="select" id="city" name="city">
+            {% for city in ['Tanta','Cairo','Alexandria','Mansoura','Giza','Zagazig','Damanhour','Port Said','Ismailia','Aswan','Luxor','Suez'] %}
+              <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" required placeholder="At least 8 characters">
+            <div class="field-error" data-error-for="password"></div>
+          </div>
+          <div class="field">
+            <label class="label" for="password2">Confirm password</label>
+            <input class="input" type="password" id="password2" name="password2" autocomplete="new-password" required placeholder="Repeat the password">
+            <div class="field-error" data-error-for="password2"></div>
+          </div>
+        </div>
+        <input type="hidden" name="role" value="customer">
+        <div class="field">
+          <label class="switch">
+            <input type="checkbox" id="terms" name="terms">
+            <span class="track"></span>
+            <span class="small muted">I accept the account terms and the privacy notice.</span>
+          </label>
+          <div class="field-error" data-error-for="terms"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Open my account</button>
+      </form>
+      <div class="auth-foot">Already bank with us? <a href="{{ url_for('login') }}">Sign in</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block page %}login{% endblock %}
+{% block title %}Sign in - Nile Delta Bank{% endblock %}
+{% block layout %}
+<div class="auth">
+  <aside class="auth-aside">
+    <a class="brand" href="/">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nile Delta Bank</div>
+        <div class="brand-sub">Online banking</div>
+      </div>
+    </a>
+    <div>
+      <div class="quote">Your accounts, your cards and your money, <span>one sign-in away</span>.</div>
+      <div class="stack mt-4 mw-420">
+        <div class="row"><span class="badge badge-ok">{{ icon('check') }} Bank-grade session protection</span></div>
+        <div class="row"><span class="badge">{{ icon('shield') }} CSRF tokens on every form</span></div>
+        <div class="row"><span class="badge">{{ icon('list') }} Every staff action audited</span></div>
+      </div>
+    </div>
+    <div class="small muted">© 2026 Nile Delta Bank. Tanta · Cairo · Alexandria.</div>
+  </aside>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <h1>Sign in</h1>
+      <p class="muted">Welcome back. Enter your details to reach your accounts.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'error' if category == 'error' else 'ok' }} mb-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('login', next=request.args.get('next')) }}" id="login-form" novalidate>
+        {{ csrf_field() }}
+        <div class="field">
+          <label class="label" for="email">Email address</label>
+          <input class="input" type="email" id="email" name="email" value="{{ email }}" autocomplete="username" required placeholder="you@example.com">
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input class="input" type="password" id="password" name="password" autocomplete="current-password" required placeholder="Your password">
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Sign in</button>
+      </form>
+
+      <div class="auth-foot">New to Nile Delta Bank? <a href="{{ url_for('register') }}">Open an account</a></div>
+      <div class="auth-foot"><a href="{{ url_for('forgot_password') }}">Forgot your password?</a></div>
+
+      <details class="auth-demo">
+        <summary class="small">Demo accounts</summary>
+        <div class="mt-1">
+          <b>Customer</b> a.mohamed@example.com · Customer@2026<br>
+          <b>Staff</b> s.hassan@niledelta.bank · Staff@2026
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+{% endblock %}

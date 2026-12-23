@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block page %}accounts{% endblock %}
+{% block title %}Accounts - Nile Delta Bank{% endblock %}
+{% block crumbs %}Personal banking{% endblock %}
+{% block heading %}Accounts{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Your accounts</h1>
+    <div class="sub">{{ accounts|length }} accounts · combined balance EGP {{ total|money }}</div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('statements') }}">{{ icon('file') }} Statements</a>
+    <a class="btn btn-primary" href="{{ url_for('transfer') }}">{{ icon('send') }} Transfer</a>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  {% for a in accounts %}
+  <div class="account-card">
+    <div class="acc-top">
+      <div>
+        <div class="acc-kind">{{ a.kind }} account</div>
+        <div class="strong">{{ a.label }}</div>
+      </div>
+      {% if a.status == 'active' %}
+        <span class="badge badge-ok"><span class="dot"></span> Active</span>
+      {% else %}
+        <span class="badge badge-danger"><span class="dot"></span> Frozen</span>
+      {% endif %}
+    </div>
+    <div class="acc-num">{{ a.account_number }}</div>
+    <div>
+      <div class="acc-bal">{{ a.balance|money }} <span class="small muted">{{ a.currency }}</span></div>
+      <div class="tiny muted">Opened {{ a.opened_at }} · {{ a.n_tx }} transactions</div>
+    </div>
+    <div class="acc-actions">
+      <a class="btn btn-sm btn-outline" href="{{ url_for('account', account_id=a.id) }}">Details</a>
+      <a class="btn btn-sm btn-outline" href="{{ url_for('statement', account_id=a.id) }}">Statement</a>
+      <a class="btn btn-sm btn-ghost" href="{{ url_for('transfer') }}?from={{ a.id }}">Send money</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid grid-3 mt-3">
+  <div class="card"><div class="card-body">
+    <div class="stat-label">Current accounts</div>
+    <div class="stat-value">{{ current_total|money }}</div>
+    <div class="stat-meta">Everyday spending</div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <div class="stat-label">Savings</div>
+    <div class="stat-value">{{ savings|money }}</div>
+    <div class="stat-meta">Set aside</div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <div class="stat-label">Cards</div>
+    <div class="stat-value">{{ card_count }}</div>
+    <div class="stat-meta"><a href="{{ url_for('cards') }}">Manage cards</a></div>
+  </div></div>
+</div>
+{% endblock %}

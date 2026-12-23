@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block page %}account{% endblock %}
+{% block title %}{{ acc.label }} - Nile Delta Bank{% endblock %}
+{% block crumbs %}<a href="{{ url_for('accounts') }}">Accounts</a> / {{ acc.account_number }}{% endblock %}
+{% block heading %}Account detail{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ acc.label }}</h1>
+    <div class="sub mono">{{ acc.account_number }} · {{ acc.kind|capitalize }} account · {{ acc.currency }}</div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('statement', account_id=acc.id) }}">{{ icon('file') }} Statement</a>
+    <a class="btn btn-primary" href="{{ url_for('transfer') }}?from={{ acc.id }}">{{ icon('send') }} Transfer</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="stack">
+    <div class="card accent">
+      <div class="card-body">
+        <div class="stat-label">Available balance</div>
+        <div class="stat-value">EGP {{ acc.balance|money }}</div>
+        <div class="mt-2">
+          {% if acc.status == 'active' %}
+            <span class="badge badge-ok"><span class="dot"></span> Account active</span>
+          {% else %}
+            <span class="badge badge-danger"><span class="dot"></span> Account frozen</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Account details</h3></div>
+      <div class="card-body">
+        <dl class="kv">
+          <dt>Holder</dt><dd>{{ acc.full_name }}</dd>
+          <dt>Account number</dt><dd class="mono">{{ acc.account_number }}</dd>
+          <dt>Type</dt><dd>{{ acc.kind|capitalize }}</dd>
+          <dt>Currency</dt><dd>{{ acc.currency }}</dd>
+          <dt>Opened</dt><dd>{{ acc.opened_at }}</dd>
+          <dt>Transactions</dt><dd>{{ count }}</dd>
+          {% if session.get('role') == 'staff' %}
+          <dt>Customer email</dt><dd>{{ acc.email }}</dd>
+          <dt>National ID</dt><dd class="mono">{{ acc.national_id }}</dd>
+          <dt>Phone</dt><dd>{{ acc.phone }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
+    {% if cards %}
+    <div class="card">
+      <div class="card-head"><h3>Cards on this account</h3></div>
+      <div class="card-body stack">
+        {% for c in cards %}
+        <div class="row-between">
+          <div>
+            <div class="strong">{{ c.brand }} {{ c.kind }}</div>
+            <div class="tiny muted mono">•••• {{ c.last4 }}</div>
+          </div>
+          <span class="badge">{{ c.status }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Transactions</h2>
+        <div class="small muted">Latest {{ txs|length }} of {{ count }}</div>
+      </div>
+      <a class="small" href="{{ url_for('statement', account_id=acc.id) }}">Full statement</a>
+    </div>
+    <div class="card-body tight">
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Date</th><th>Description</th><th>Category</th><th>Channel</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+          </thead>
+          <tbody>
+            {% set show_account = false %}
+            {% include "_tx_rows.html" %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

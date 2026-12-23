@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block page %}beneficiaries{% endblock %}
+{% block title %}Beneficiaries - Nile Delta Bank{% endblock %}
+{% block crumbs %}Payments{% endblock %}
+{% block heading %}Beneficiaries{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Beneficiaries</h1>
+    <div class="sub">People and businesses you can pay without retyping their account number.</div>
+  </div>
+  <button class="btn btn-primary" type="button" id="add-beneficiary-btn">{{ icon('plus') }} Add beneficiary</button>
+</div>
+
+<div class="grid grid-side">
+  <div class="card">
+    <div class="card-head"><h3>New beneficiary</h3></div>
+    <div class="card-body">
+      <form id="beneficiary-form">
+        <div class="field">
+          <label class="label" for="b-name">Full name</label>
+          <input class="input" id="b-name" name="name" required placeholder="As it appears on their account">
+          <div class="field-error" data-error-for="name"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="b-bank">Bank</label>
+          <select class="select" id="b-bank" name="bank">
+            {% for bank in ['Nile Delta Bank','CIB','Banque Misr','QNB Alahli','National Bank of Egypt','Alex Bank','HSBC Egypt'] %}
+              <option value="{{ bank }}">{{ bank }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="b-number">Account number</label>
+          <input class="input mono" id="b-number" name="account_number" inputmode="numeric" required placeholder="10 digits">
+          <div class="field-error" data-error-for="account_number"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="b-nickname">Nickname</label>
+          <input class="input" id="b-nickname" name="nickname" placeholder="Optional, e.g. Landlord">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="beneficiary-submit">Save beneficiary</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Saved beneficiaries</h2>
+        <div class="small muted" id="beneficiary-count">Loading…</div>
+      </div>
+      <input class="input" type="search" id="beneficiary-search" placeholder="Filter by name or bank" aria-label="Filter beneficiaries">
+    </div>
+    <div class="card-body tight">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Name</th><th>Bank</th><th>Account</th><th>Added</th><th></th></tr></thead>
+          <tbody id="beneficiary-rows"></tbody>
+        </table>
+      </div>
+      <div id="beneficiary-state"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

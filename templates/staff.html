@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block page %}staff{% endblock %}
+{% block title %}Branch console - Nile Delta Bank{% endblock %}
+{% block crumbs %}{{ session.get('branch') }} · staff{% endblock %}
+{% block heading %}Branch console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Branch console</h1>
+    <div class="sub">{{ staff_name }} · {{ session.get('title') }} · {{ today }}</div>
+  </div>
+  <div class="row">
+    <a class="btn btn-outline" href="{{ url_for('staff_search') }}">{{ icon('search') }} Customer search</a>
+    <a class="btn btn-outline" href="{{ url_for('staff_audit') }}">{{ icon('list') }} Audit log</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="stat accent">
+    <div class="stat-label">Total deposits</div>
+    <div class="stat-value">EGP {{ total|money }}</div>
+    <div class="stat-meta">Across {{ n_accounts }} accounts</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Customers</div>
+    <div class="stat-value">{{ n_customers }}</div>
+    <div class="stat-meta">{{ n_frozen }} frozen accounts</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Transactions today</div>
+    <div class="stat-value">{{ tx_today }}</div>
+    <div class="stat-meta">{{ tx_total }} in the last six months</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Largest balance</div>
+    <div class="stat-value">{{ top_balance|money }}</div>
+    <div class="stat-meta">{{ top_holder }}</div>
+  </div>
+</div>
+
+<div class="card mt-2">
+  <div class="card-head">
+    <div class="tabs" id="staff-tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="customers" id="tab-customers">Customers</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="transactions" id="tab-transactions">Transactions</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="audit" id="tab-audit">Audit log</button>
+    </div>
+    <div class="row" id="customer-tools">
+      <input class="input" type="search" id="customer-search" placeholder="Search name, email or national ID" aria-label="Search customers">
+      <select class="select" id="city-filter" aria-label="Filter by city">
+        <option value="">All cities</option>
+        {% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="row" id="tx-tools" hidden>
+      <input class="input" type="search" id="tx-search" placeholder="Search description or account" aria-label="Search transactions">
+    </div>
+  </div>
+
+  <div class="card-body tight" id="panel-customers" role="tabpanel" aria-labelledby="tab-customers">
+    <div class="table-wrap">
+      <table class="data staff-table" id="customers-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="name">Customer <span class="arrow"></span></th>
+            <th class="sortable" data-sort="city">City <span class="arrow"></span></th>
+            <th class="sortable num" data-sort="accounts">Accounts <span class="arrow"></span></th>
+            <th class="sortable num" data-sort="total">Total balance <span class="arrow"></span></th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="customers-rows"></tbody>
+      </table>
+    </div>
+    <div id="customers-state"></div>
+    <div class="pagination" id="customers-pagination"></div>
+  </div>
+
+  <div class="card-body tight" id="panel-transactions" role="tabpanel" aria-labelledby="tab-transactions" hidden>
+    <div class="table-wrap">
+      <table class="data staff-table" id="transactions-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="ts">Date <span class="arrow"></span></th>
+            <th>Account</th>
+            <th class="sortable" data-sort="counterparty">Description <span class="arrow"></span></th>
+            <th>Category</th>
+            <th class="sortable num" data-sort="amount">Amount <span class="arrow"></span></th>
+            <th class="num">Balance</th>
+          </tr>
+        </thead>
+        <tbody id="transactions-rows"></tbody>
+      </table>
+    </div>
+    <div id="transactions-state"></div>
+    <div class="pagination" id="transactions-pagination"></div>
+  </div>
+
+  <div class="card-body tight" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>When</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead>
+        <tbody>
+          {% for r in audit %}
+          <tr>
+            <td class="nowrap">{{ r.ts[:16].replace('T', ' ') }}</td>
+            <td class="tiny">{{ r.user_email }}</td>
+            <td><span class="badge">{{ r.action }}</span></td>
+            <td class="tiny muted">{{ r.detail }}</td>
+            <td class="tiny mono muted">{{ r.ip }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card-foot"><a class="small" href="{{ url_for('staff_audit') }}">Open the full audit log</a></div>
+  </div>
+</div>
+{% endblock %}
