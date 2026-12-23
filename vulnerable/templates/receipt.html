@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page %}receipt{% endblock %}
+{% block title %}Transfer receipt - Nile Delta Bank{% endblock %}
+{% block crumbs %}Payments / Receipt{% endblock %}
+{% block heading %}Receipt{% endblock %}
+{% block content %}
+<div class="receipt">
+  <div class="card">
+    <div class="receipt-head">
+      <div class="receipt-mark">{{ icon('check') }}</div>
+      <h1 class="mb-1">Transfer complete</h1>
+      <div class="muted">EGP {{ amount|money }} sent to {{ dst.full_name }}</div>
+      <div class="receipt-ref mt-1">{{ reference }}</div>
+    </div>
+    <div class="card-body">
+      <div class="review-list">
+        <div class="review-row"><span class="k">From</span><span>{{ src.label }} · {{ src.account_number }}</span></div>
+        <div class="review-row"><span class="k">To</span><span>{{ dst.full_name }} · {{ dst.account_number }}</span></div>
+        <div class="review-row"><span class="k">When</span><span>{{ when }}</span></div>
+        <div class="review-row"><span class="k">Channel</span><span>Online banking</span></div>
+        {% if note %}<div class="review-row"><span class="k">Note</span><span>{{ raw(note) }}</span></div>{% endif %}
+        <div class="review-row total"><span class="k">Amount</span><span>EGP {{ amount|money }}</span></div>
+        <div class="review-row"><span class="k">Balance after</span><span>EGP {{ balance|money }}</span></div>
+      </div>
+      <div class="row mt-3">
+        <a class="btn btn-outline" href="{{ url_for('statement', account_id=src.id) }}">{{ icon('file') }} View statement</a>
+        <a class="btn btn-primary" href="{{ url_for('transfer') }}">{{ icon('send') }} New transfer</a>
+        <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

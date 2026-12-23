@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block page %}landing{% endblock %}
+{% block title %}Nile Delta Bank - banking for the Delta{% endblock %}
+{% block layout %}
+<div class="marketing">
+  <nav class="mk-nav">
+    <a class="brand" href="/" aria-label="Nile Delta Bank">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nile Delta Bank</div>
+        <div class="brand-sub">Online banking</div>
+      </div>
+    </a>
+    <div class="links">
+      <a href="#features">Personal banking</a>
+      <a href="#features">Cards</a>
+      <a href="#security">Security</a>
+      <a href="#open">Open an account</a>
+    </div>
+    <div class="row">
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('login') }}">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">Open an account</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="badge badge-ok mb-2"><span class="dot"></span> Licensed by the Central Bank of Egypt</div>
+      <h1>Banking that moves at the speed of the <em>Delta</em>.</h1>
+      <p class="lead">Current accounts, savings, cards and instant transfers in one place. Built for the way people and businesses across the Delta actually move money.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Open an account in minutes</a>
+        <a class="btn btn-outline" href="{{ url_for('login') }}">Sign in to online banking</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>24/7</b> Online banking</div>
+        <div><b>InstaPay</b> Instant transfers</div>
+        <div><b>48</b> Branches</div>
+        <div><b>EGP</b> and multi-currency</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-visual">
+        <div class="cv-top">
+          <div>
+            <div class="brand-sub">Nile Delta Bank</div>
+            <div class="strong">Private current</div>
+          </div>
+          <div class="cv-chip"></div>
+        </div>
+        <div class="cv-num">NDB &nbsp;PRIVATE &nbsp;ACCOUNT</div>
+        <div class="cv-foot">
+          <span>Card holder</span>
+          <span>Valid thru</span>
+        </div>
+        <div class="cv-foot cv-foot-bottom">
+          <span>YOUR NAME</span>
+          <span>•• / ••</span>
+        </div>
+      </div>
+      <div class="mini-panel">
+        <div class="lbl">Included with every account</div>
+        <div class="mini-row"><span>Instant transfers</span><span class="pos">InstaPay</span></div>
+        <div class="mini-row"><span>Freeze a card</span><span>One tap</span></div>
+        <div class="mini-row"><span>Statements</span><span>Six months</span></div>
+        <div class="mini-row"><span>Support</span><span>24/7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section" id="features">
+    <h2>One account, everything in it.</h2>
+    <p>Open a current account and a savings account, get a debit and a credit card, and move money without leaving the app.</p>
+    <div class="mk-grid">
+      <div class="feature">
+        {{ icon('wallet') }}
+        <h3>Current and savings</h3>
+        <p>Everyday spending and long-term saving, side by side, with the balance of both in one view.</p>
+      </div>
+      <div class="feature">
+        {{ icon('send') }}
+        <h3>Transfers that land now</h3>
+        <p>Send to any Nile Delta account or through InstaPay, with a review step before anything leaves your account.</p>
+      </div>
+      <div class="feature">
+        {{ icon('card') }}
+        <h3>Cards you control</h3>
+        <p>See what is on each card, watch the monthly limit, and freeze a card the moment it goes missing.</p>
+      </div>
+      <div class="feature">
+        {{ icon('file') }}
+        <h3>Statements on demand</h3>
+        <p>Filter by date and amount, page through six months of transactions, and read the note on every payment.</p>
+      </div>
+      <div class="feature">
+        {{ icon('shield') }}
+        <h3>Security by default</h3>
+        <p>Hashed passwords, session protection, CSRF tokens and strict browser headers on every request.</p>
+      </div>
+      <div class="feature">
+        {{ icon('users') }}
+        <h3>A branch that knows you</h3>
+        <p>Branch staff see your accounts, your cards and your recent activity when you call or walk in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-section" id="security">
+    <div class="mk-strip">
+      <div><b>128-bit</b> Transport encryption</div>
+      <div><b>CSRF</b> Protection on every form</div>
+      <div><b>Audit</b> Every staff action logged</div>
+      <div><b>24/7</b> Fraud monitoring</div>
+    </div>
+  </section>
+
+  <section class="mk-section mk-section-tight" id="open">
+    <div class="card cta-card">
+      <div>
+        <h2 class="mb-1">Ready when you are.</h2>
+        <p class="flush">Open a Nile Delta current account today. No branch visit, no paperwork.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-outline" href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Open an account</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mk-foot">
+    <span>© 2026 Nile Delta Bank. All rights reserved.</span>
+    <span>Tanta · Cairo · Alexandria · Mansoura · Port Said</span>
+  </footer>
+</div>
+{% endblock %}

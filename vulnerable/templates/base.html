@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Nile Delta Bank{% endblock %}</title>
+<meta name="csrf-token" content="{{ csrf_value() }}">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232fe0a2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle' fill='%2304231a'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+<body data-page="{% block page %}{% endblock %}" data-build="{{ build }}" data-uid="{{ session.get('uid', '') }}" data-role="{{ session.get('role', '') }}">
+
+{% block layout %}
+{% set is_staff = session.get('role') == 'staff' %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nile Delta Bank</div>
+        <div class="brand-sub">Online banking</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      {% if is_staff %}
+        <a href="{{ url_for('staff_home') }}" class="{{ 'active' if active == 'staff' }}">{{ icon('grid') }}<span>Console</span></a>
+        <a href="{{ url_for('admin_index') }}" class="{{ 'active' if active == 'admin' }}">{{ icon('shield') }}<span>Admin</span></a>
+        <a href="{{ url_for('admin_customers') }}" class="{{ 'active' if active == 'customers' }}">{{ icon('users') }}<span>Customers</span></a>
+        <a href="{{ url_for('admin_accounts') }}" class="{{ 'active' if active == 'accounts_staff' }}">{{ icon('wallet') }}<span>All accounts</span></a>
+        <a href="{{ url_for('staff_audit') }}" class="{{ 'active' if active == 'audit' }}">{{ icon('list') }}<span>Audit log</span></a>
+        <div class="nav-label">Personal</div>
+        <a href="{{ url_for('profile') }}" class="{{ 'active' if active == 'profile' }}">{{ icon('user') }}<span>Profile</span></a>
+        <a href="{{ url_for('notifications') }}" class="{{ 'active' if active == 'notifications' }}">{{ icon('bell') }}<span>Notifications</span>{% if unread %}<span class="count">{{ unread }}</span>{% endif %}</a>
+      {% else %}
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active == 'dashboard' }}">{{ icon('grid') }}<span>Dashboard</span></a>
+        <a href="{{ url_for('accounts') }}" class="{{ 'active' if active == 'accounts' }}">{{ icon('wallet') }}<span>Accounts</span></a>
+        <a href="{{ url_for('transfer') }}" class="{{ 'active' if active == 'transfer' }}">{{ icon('send') }}<span>Transfer</span></a>
+        <a href="{{ url_for('statements') }}" class="{{ 'active' if active == 'statements' }}">{{ icon('file') }}<span>Statements</span></a>
+        <a href="{{ url_for('cards') }}" class="{{ 'active' if active == 'cards' }}">{{ icon('card') }}<span>Cards</span></a>
+        <a href="{{ url_for('beneficiaries') }}" class="{{ 'active' if active == 'beneficiaries' }}">{{ icon('bookmark') }}<span>Beneficiaries</span></a>
+        <div class="nav-label">Account</div>
+        <a href="{{ url_for('notifications') }}" class="{{ 'active' if active == 'notifications' }}">{{ icon('bell') }}<span>Notifications</span>{% if unread %}<span class="count">{{ unread }}</span>{% endif %}</a>
+        <a href="{{ url_for('profile') }}" class="{{ 'active' if active == 'profile' }}">{{ icon('user') }}<span>Profile</span></a>
+      {% endif %}
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-user">
+        <div class="avatar brand">{{ initials(session.get('name', '')) }}</div>
+        <div>
+          <div class="name">{{ session.get('name', '') }}</div>
+          <div class="role">{{ session.get('title') or ('Customer' if not is_staff else 'Staff') }}</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumbs">{% block crumbs %}{% endblock %}</div>
+        <h1>{% block heading %}{% endblock %}</h1>
+      </div>
+      {% if is_staff %}
+      <form class="topbar-search" action="{{ url_for('staff_search') }}" method="get" role="search">
+        {{ icon('search') }}
+        <input class="input" type="search" name="q" placeholder="Search customers by name, email or ID" value="{{ request.args.get('q', '') }}" aria-label="Search customers">
+      </form>
+      {% endif %}
+      <a class="icon-btn" href="{{ url_for('notifications') }}" aria-label="Notifications">
+        {{ icon('bell') }}
+        {% if unread %}<span class="count">{{ unread }}</span>{% endif %}
+      </a>
+      <a class="icon-btn" href="{{ url_for('profile') }}" aria-label="Profile">{{ icon('user') }}</a>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('logout') }}">Sign out</a>
+    </header>
+
+    <main class="content" id="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+:root {
+  --bg: #070b12;
+  --bg-2: #0a1120;
+  --surface: #0f1726;
+  --surface-2: #141f31;
+  --surface-3: #1a2739;
+  --line: #1e2b3f;
+  --line-2: #2a3a52;
+  --text: #e9eff8;
+  --text-2: #b3c1d4;
+  --muted: #7f90a8;
+  --brand: #2fe0a2;
+  --brand-dim: #1fae7f;
+  --brand-ink: #04231a;
+  --accent: #5b8cff;
+  --warn: #ffb545;
+  --danger: #ff5f6d;
+  --ok: #2fe0a2;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, .5);
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --sidebar-w: 252px;
+  --topbar-h: 68px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --speed: 180ms;
+}
+
+/* chart palette - the canvas reads these, so the dark theme restyles the charts */
+:root {
+  --chart-1: #2fe0a2;
+  --chart-2: #5b8cff;
+  --chart-3: #ffb545;
+  --chart-4: #ff5f6d;
+  --chart-5: #a78bfa;
+  --chart-6: #22d3ee;
+  --chart-7: #f472b6;
+  --chart-8: #94a3b8;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-axis: #7f90a8;
+  --chart-surface: #0b1524;
+  --chart-income: #2fe0a2;
+  --chart-spend: #5b8cff;
+}

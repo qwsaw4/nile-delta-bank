@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block page %}transfer{% endblock %}
+{% block title %}New transfer - Nile Delta Bank{% endblock %}
+{% block crumbs %}Payments{% endblock %}
+{% block heading %}New transfer{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>New transfer</h1>
+    <div class="sub">Send money to any Nile Delta account. You review everything before it leaves.</div>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="card wizard-panel">
+    <div class="card-body">
+      <div class="stepper" id="stepper">
+        <div class="step active" data-step="1"><span class="n">1</span> Details</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="n">2</span> Review</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="n">3</span> Receipt</div>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'error' if category == 'error' else 'ok' }} mb-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('transfer') }}" id="transfer-form" novalidate>
+        {{ csrf_field() }}
+
+        <div id="step-details">
+          <div class="field">
+            <label class="label" for="from_account">From account</label>
+            <select class="select" id="from_account" name="from_account" required>
+              {% for a in accounts %}
+                <option value="{{ a.id }}" data-balance="{{ a.balance }}" data-number="{{ a.account_number }}"
+                  {{ 'selected' if form.get('from_account')|string == a.id|string }}>{{ a.label }} · {{ a.account_number }} · {{ a.balance|money }} EGP</option>
+              {% endfor %}
+            </select>
+            <div class="field-error" data-error-for="from_account"></div>
+          </div>
+          <div class="field">
+            <label class="label" for="to_account">To account number</label>
+            <input class="input mono" id="to_account" name="to_account" inputmode="numeric" list="beneficiary-list"
+                   placeholder="10 digits, e.g. 1001000108" value="{{ form.get('to_account', '') }}" required>
+            <datalist id="beneficiary-list">
+              {% for b in beneficiaries %}
+                <option value="{{ b.account_number }}">{{ b.name }} · {{ b.bank }}</option>
+              {% endfor %}
+            </datalist>
+            <div class="hint">Pick a saved beneficiary or type any Nile Delta account number.</div>
+            <div class="field-error" data-error-for="to_account"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="amount">Amount (EGP)</label>
+              <input class="input" id="amount" name="amount" inputmode="decimal" placeholder="0.00" value="{{ form.get('amount', '') }}" required>
+              <div class="field-error" data-error-for="amount"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="note">Note for the recipient</label>
+              <input class="input" id="note" name="note" maxlength="200" placeholder="What is this for?" value="{{ form.get('note', '') }}">
+              <div class="field-error" data-error-for="note"></div>
+            </div>
+          </div>
+          <div class="row-between">
+            <div class="small muted">Available: <b id="available">-</b></div>
+            <button class="btn btn-primary" type="button" id="to-review">Review transfer {{ icon('arrow-right') }}</button>
+          </div>
+        </div>
+
+        <div id="step-review" hidden>
+          <div class="review-list" id="review-list"></div>
+          <div class="alert mt-2" id="review-warning" hidden></div>
+          <div class="row-between mt-3">
+            <button class="btn btn-ghost" type="button" id="back-to-details">Back</button>
+            <button class="btn btn-primary" type="submit" id="confirm-transfer">Confirm transfer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><h3>Saved beneficiaries</h3><a class="small" href="{{ url_for('beneficiaries') }}">Manage</a></div>
+      <div class="card-body stack" id="beneficiary-quick">
+        {% for b in beneficiaries %}
+        <button class="account-line beneficiary-pick" type="button" data-number="{{ b.account_number }}">
+          <div class="row">
+            <div class="avatar">{{ initials(b.name) }}</div>
+            <div>
+              <div class="strong">{{ b.name }}</div>
+              <div class="tiny muted">{{ b.bank }} · {{ b.account_number }}</div>
+            </div>
+          </div>
+          <span class="tiny muted">Use</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="stat-label">Transfer limits</div>
+        <dl class="kv mt-1">
+          <dt>Per transfer</dt><dd>1,000,000.00 EGP</dd>
+          <dt>Daily</dt><dd>2,000,000.00 EGP</dd>
+          <dt>Cut-off</dt><dd>Instant, 24/7</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

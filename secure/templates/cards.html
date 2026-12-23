@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block page %}cards{% endblock %}
+{% block title %}Cards - Nile Delta Bank{% endblock %}
+{% block crumbs %}Personal banking{% endblock %}
+{% block heading %}Cards{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Your cards</h1>
+    <div class="sub">{{ cards|length }} cards · freeze one instantly if it goes missing.</div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  {% for c in cards %}
+  <div class="card">
+    <div class="card-body">
+      <div class="bank-card {{ 'is-frozen' if c.status != 'active' }}">
+        <div class="bc-top">
+          <div>
+            <div class="brand-sub">Nile Delta Bank</div>
+            <div class="strong">{{ c.kind|capitalize }} card</div>
+          </div>
+          <div class="bc-brand">{{ c.brand }}</div>
+        </div>
+        <div class="bc-chip"></div>
+        <div class="bc-num mono">•••• •••• •••• {{ c.last4 }}</div>
+        <div class="bc-foot">
+          <div>
+            <div class="bc-label">Card holder</div>
+            <div class="strong">{{ c.holder }}</div>
+          </div>
+          <div>
+            <div class="bc-label">Valid thru</div>
+            <div class="strong mono">{{ '%02d' % c.exp_month }}/{{ c.exp_year % 100 }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-between mt-2">
+        <div>
+          <div class="tiny muted">Linked to {{ c.account_label }} · {{ c.account_number }}</div>
+          <div class="tiny muted">Monthly limit {{ c.monthly_limit|money }} EGP</div>
+        </div>
+        {% if c.status == 'active' %}
+          <span class="badge badge-ok"><span class="dot"></span> Active</span>
+        {% else %}
+          <span class="badge badge-danger"><span class="dot"></span> Frozen</span>
+        {% endif %}
+      </div>
+
+      <div class="mt-2">
+        <div class="row-between tiny muted mb-1"><span>Spent this month</span><span>{{ c.spent_month|money }} of {{ c.monthly_limit|money }}</span></div>
+        <div class="progress"><span data-width="{{ (c.spent_month / c.monthly_limit * 100) if c.monthly_limit else 0 }}"></span></div>
+      </div>
+
+      <div class="row mt-2">
+        <button class="btn btn-sm {{ 'btn-outline' if c.status == 'active' else 'btn-primary' }} card-toggle"
+                type="button" data-card="{{ c.id }}" data-status="{{ c.status }}">
+          {{ 'Freeze card' if c.status == 'active' else 'Unfreeze card' }}
+        </button>
+        <a class="btn btn-sm btn-ghost" href="{{ url_for('account', account_id=c.account_id) }}">View account</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
